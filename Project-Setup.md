@@ -12,7 +12,7 @@ $ cp .vscode/settings.json.sample .vscode/settings.json
 Use python version `3.8.5` through `pyenv` or any other means.
 
 ```bash
-$ pyenv local 3.8.9
+$ pyenv local 3.8.5
 ```
 
 Create a virtual environment
