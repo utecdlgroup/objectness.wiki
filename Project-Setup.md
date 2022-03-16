@@ -28,16 +28,16 @@ Verify python version (must be 3.8.5)
 $ python --version
 ```
 
-Upgrade `pip`, install `pip-tools` and install either the production, test or dev requirements (default to dev).
+Upgrade `pip`, install `pip-tools` and install either the production, test or dev requirements.
 
 ```bash
 (.venv) $ python -m pip install --upgrade pip setuptools wheel
 (.venv) $ python -m pip install --upgrade pip-tools
 
 # Choose one
-(.venv) $ pip-sync pip-files/requirements-prod.txt
-(.venv) $ pip-sync pip-files/requirements-test.txt
-(.venv) $ pip-sync pip-files/requirements-dev.txt
+(.venv) $ make pipsync-prod
+(.venv) $ make pipsync-test
+(.venv) $ make pipsync-dev
 ```
 
 ### `requirements-prod.txt`
@@ -66,9 +66,10 @@ file, which contains the _pinned dependencies_ of the app for production use,
 using `pip-compile`:
 
 ```bash
-(.venv) $ pip-compile pip-files/requirements-prod.in --output-file=pip-files/requirements-prod.txt
-(.venv) $ pip-compile pip-files/requirements-test.in --output-file=pip-files/requirements-test.txt
-(.venv) $ pip-compile pip-files/requirements-dev.in --output-file=pip-files/requirements-dev.txt
+(.venv) $ make pipcompile-prod
+(.venv) $ make pipcompile-test
+(.venv) $ make pipcompile-dev
+
 ```
 
 
